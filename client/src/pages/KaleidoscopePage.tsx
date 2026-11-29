@@ -78,6 +78,13 @@ export function KaleidoscopePage() {
           </p>
           <div className="flex flex-wrap gap-4 reveal delay-300">
             <a
+              href="/kaleidosakura/index.html"
+              className="px-6 py-3 rounded-xl font-semibold text-white transition-all hover:opacity-90 border border-pink-300/50"
+              style={{ background: 'linear-gradient(100deg, #e0288a, #9a4dff, #0dbde0)' }}
+            >
+              Play Kaleidosakura: pattern & sound ↗
+            </a>
+            <a
               href="https://hyper-kaleidoscope-vj.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
