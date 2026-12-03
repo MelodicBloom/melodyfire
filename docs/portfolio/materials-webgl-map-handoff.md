@@ -27,8 +27,9 @@ This PR cannot edit the in-app Sites project. Its per-material card/link behavio
   - [Spectral](https://melodic-bloom-material-studies.qt-314wink.chatgpt.site/?work=spectral)
 - [x] Published source reports `porous`, `fold`, and `spectral`. This PR links to those states without editing the published Site.
 - [ ] Test keyboard, pointer, touch (physical device or recorded acceptance), reduced motion, back/reload, and broken-link behavior.
-- [ ] Run `npm run check`, `npm run build`, and `npm run test:routes` for the Melodyfire branch.
-- [ ] Browser-review the `material-project-map` section of `/#/work` and the public gallery from separate clean sessions.
+- [x] Branch CI at `f82a14a` passed `npm run check`, `npm run build`, `npm run test:routes`, `npm run test:motion-links`, and `npm run test:rls:classify`; the hosted inquiries-RLS job also passed. Recheck after this documentation commit.
+- [ ] Browser-review the `material-project-map` section of `/#/work` and the public gallery from separate clean sessions. The Vercel preview redirected to Vercel login in the review browser on 2026-12-03, so preview acceptance is still open.
+- [x] Direct public-site navigation displayed distinct Porous, Fold, and Spectral states on 2026-12-03; this browser had no WebGL2 and showed the labeled archival-still fallback. This does not establish live-renderer, mobile, or keyboard acceptance.
 - [ ] Obtain approval for any merge or deployment; this branch itself publishes nothing.
 
 This change is additive to the public portfolio. It deliberately does not alter the source site or shader runtime.
