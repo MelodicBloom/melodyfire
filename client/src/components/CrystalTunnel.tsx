@@ -74,7 +74,7 @@ export function CrystalTunnel({ className = '', quality = 'auto', paused = false
 
     // The canvas is created imperatively: transferControlToOffscreen() may only be called
     // once per element, and React StrictMode mounts effects twice in development.
-    const canvas = document.createElement('canvas');
+    let canvas = document.createElement('canvas');
     canvas.className = 'absolute inset-0 w-full h-full block';
     canvas.setAttribute('aria-hidden', 'true');
     host.prepend(canvas);
@@ -90,32 +90,9 @@ export function CrystalTunnel({ className = '', quality = 'auto', paused = false
     let worker: Worker | null = null;
     let disposeMain: (() => void) | null = null;
     let disposed = false;
+    let recovering = false;
 
-    const useWorker = 'transferControlToOffscreen' in canvas && typeof Worker !== 'undefined';
-    if (useWorker) {
-      try {
-        worker = new Worker(new URL('../lib/crystalTunnel/crystalTunnel.worker.ts', import.meta.url), { type: 'module' });
-        const off = canvas.transferControlToOffscreen();
-        statsRef.current.path = sab ? 'worker+sab' : 'worker+postMessage';
-        worker.onmessage = (e: MessageEvent<FromWorker>) => {
-          const m = e.data;
-          if (m.type === 'ready') { statsRef.current.renderer = m.renderer; statsRef.current.hdr = m.hdr; }
-          else if (m.type === 'first-frame') setDrawn(true);
-          else if (m.type === 'stats') Object.assign(statsRef.current, { fps: m.fps, scale: m.scale, time: m.time });
-          else if (m.type === 'error') fail(m.message);
-          else if (m.type === 'too-slow' && !allowSlow) { fail('GPU too slow (<20 fps at minimum scale)'); worker?.postMessage({ type: 'dispose' } satisfies ToWorker); }
-        };
-        worker.onerror = (e) => fail(e.message || 'worker error');
-        const init: ToWorker = { type: 'init', canvas: off, sab, ints: Array.from(ctl.i), floats: Array.from(ctl.f) };
-        worker.postMessage(init, [off]);
-        sendRef.current = sab
-          ? () => worker?.postMessage({ type: 'poke' } satisfies ToWorker)   // memory already written; just wake the loop
-          : (ints, floats) => worker?.postMessage({ type: 'ctl', ints, floats } satisfies ToWorker);
-      } catch (err) {
-        worker?.terminate(); worker = null;
-        fail(String(err));
-      }
-    } else {
+    const startMain = () => {
       statsRef.current.path = 'main-thread';
       import('../lib/crystalTunnel/renderer').then(({ CrystalRenderer }) => {
         if (disposed) return;
@@ -126,7 +103,57 @@ export function CrystalTunnel({ className = '', quality = 'auto', paused = false
           onTooSlow: () => { if (!allowSlow) { fail('GPU too slow'); r.dispose(); } },
         });
         if (r.start()) { disposeMain = () => r.dispose(); sendRef.current = () => r.poke(); }
+        else r.dispose();
       }).catch((e) => fail(String(e)));
+    };
+
+    const recoverWorker = (why: string) => {
+      if (disposed || recovering) return;
+      recovering = true;
+      console.warn('[CrystalTunnel] worker failed; trying main-thread WebGL2:', why);
+      worker?.terminate();
+      worker = null;
+      // An OffscreenCanvas transfer cannot be reversed. Use a fresh element for WebGL2.
+      const replacement = document.createElement('canvas');
+      replacement.className = canvas.className;
+      replacement.setAttribute('aria-hidden', 'true');
+      canvas.replaceWith(replacement);
+      canvas = replacement;
+      setDrawn(false);
+      sendRef.current = () => {};
+      startMain();
+    };
+
+    const useWorker = 'transferControlToOffscreen' in canvas && typeof Worker !== 'undefined';
+    if (useWorker) {
+      try {
+        worker = new Worker(new URL('../lib/crystalTunnel/crystalTunnel.worker.ts', import.meta.url), { type: 'module' });
+        const off = canvas.transferControlToOffscreen();
+        statsRef.current.path = sab ? 'worker+sab' : 'worker+postMessage';
+        worker.onmessage = (e: MessageEvent<FromWorker>) => {
+          if (disposed || recovering) return;
+          const m = e.data;
+          if (m.type === 'ready') { statsRef.current.renderer = m.renderer; statsRef.current.hdr = m.hdr; }
+          else if (m.type === 'first-frame') setDrawn(true);
+          else if (m.type === 'stats') Object.assign(statsRef.current, { fps: m.fps, scale: m.scale, time: m.time });
+          else if (m.type === 'error') recoverWorker(m.message);
+          else if (m.type === 'too-slow' && !allowSlow) {
+            recovering = true;
+            fail('GPU too slow (<20 fps at minimum scale)');
+            worker?.terminate(); worker = null;
+          }
+        };
+        worker.onerror = (e) => recoverWorker(e.message || 'worker error');
+        const init: ToWorker = { type: 'init', canvas: off, sab, ints: Array.from(ctl.i), floats: Array.from(ctl.f) };
+        worker.postMessage(init, [off]);
+        sendRef.current = sab
+          ? () => worker?.postMessage({ type: 'poke' } satisfies ToWorker)   // memory already written; just wake the loop
+          : (ints, floats) => worker?.postMessage({ type: 'ctl', ints, floats } satisfies ToWorker);
+      } catch (err) {
+        recoverWorker(String(err));
+      }
+    } else {
+      startMain();
     }
 
     // Writes go straight into the (possibly shared) control block; the worker is told
