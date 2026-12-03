@@ -1,8 +1,9 @@
 -- Studio content tables: anon may read only published rows; every write is studio-admin only.
 -- Follow-up to 20261027000000_inquiries_rls_lockdown.sql (reuses public.is_studio_admin()).
--- DRAFT. NOT APPLIED. Column names come from client/src/pages/StudioPage.tsx row types
--- (projects.status, artworks.published, blog_posts.status); verify against the live schema
--- of project ikfejoqvwmmqsuszpdhj before applying. Idempotent.
+-- DRAFT. NOT APPLIED. Verified against live schema of ikfejoqvwmmqsuszpdhj on 2026-12-03.
+-- StudioPage currently submits draft/published for projects, but the live projects.status
+-- check allows only active/in_progress/concept/archived. Reconcile that editor before
+-- claiming admin CRUD acceptance. This migration is idempotent.
 --
 -- Public readers in the app today:
 --   projects  -> lib/supabase.ts getProjects() (no status filter in the query)
@@ -36,9 +37,10 @@ begin
 end $$;
 
 -- Public read: published rows only.
--- Live projects.status defaults to 'active' (Obsad prod read 2026-11-09); Studio writes 'draft'/'published'.
+-- Live projects.status defaults to 'active' and its CHECK permits active/in_progress/concept/archived.
+-- Only active is public; draft/published from the current Studio editor are invalid values.
 create policy projects_public_read on public.projects
-  for select to anon, authenticated using (status in ('active', 'published'));
+  for select to anon, authenticated using (status = 'active');
 create policy artworks_public_read on public.artworks
   for select to anon, authenticated using (published is true);
 -- products: keep the live public read (active = true); prod has 20 active products.
@@ -47,7 +49,7 @@ create policy products_public_read on public.products
 -- blog_posts: admin-only read until a public page reads it (live had status='published'; 0 rows today).
 
 -- Verification (run as anon key after applying; expected results in the PR body):
---   select on each table returns only published rows (projects: active/published only; products: active only; blog_posts: empty)
+--   select returns projects: active only; artworks: published only; products: active only; blog_posts: empty
 --   insert/update/delete as anon -> 401/42501
 --   update as non-admin authenticated user -> 0 rows affected (UNVERIFIED, not a pass)
 --   admin session -> CRUD works in /studio
