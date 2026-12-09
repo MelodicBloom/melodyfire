@@ -1,0 +1,7 @@
+{
+  "key": "melodyfire-rpe-completions",
+  "name": "Melodyfire RPE Completions",
+  "description": "Evidence-to-prompt candidate synthesis. No uploaded media or identifiers; no tool access or canonical verification.",
+  "mode": "completion",
+  "tags": ["melodyfire", "reverse-prompt", "staged"]
+}

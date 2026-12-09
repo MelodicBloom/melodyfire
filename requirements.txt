@@ -1,0 +1,6 @@
+Pillow>=11,<14
+numpy>=1.26,<3
+jsonschema>=4.22,<5
+launchdarkly-server-sdk
+launchdarkly-ai-server
+launchdarkly-ai-openai-messages

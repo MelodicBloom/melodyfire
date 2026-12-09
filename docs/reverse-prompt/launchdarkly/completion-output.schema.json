@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Melodyfire RPE completion candidate",
+  "type": "object",
+  "properties": {
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 3200},
+    "notes": {"type": "array", "maxItems": 12, "items": {"type": "string", "maxLength": 320}}
+  },
+  "required": ["prompt", "notes"],
+  "additionalProperties": false
+}
