@@ -6,7 +6,6 @@ const sectionPages = [
   'client/src/pages/ReedSmithInnovationLabPage.tsx',
   'client/src/pages/ChildrensArtPage.tsx',
   'client/src/pages/PortfolioPage.tsx',
-  'client/src/pages/ReversePromptPage.tsx',
 ];
 
 for (const path of sectionPages) {
@@ -14,6 +13,10 @@ for (const path of sectionPages) {
   assert.doesNotMatch(source, /href\s*=\s*["']#/u, `${path} must not mutate the hash-router URL for in-page navigation`);
   assert.match(source, /SectionLink/u, `${path} must use route-safe section navigation`);
 }
+
+// The private workbench has no in-page section links. Preserve the hash-router check.
+const workbench = await readFile('client/src/pages/ReversePromptPage.tsx', 'utf8');
+assert.doesNotMatch(workbench, /href\s*=\s*["']#/u, 'ReversePromptPage must not mutate the hash-router URL');
 
 const sectionLink = await readFile('client/src/components/SectionLink.tsx', 'utf8');
 assert.match(sectionLink, /prefers-reduced-motion: reduce/u);
