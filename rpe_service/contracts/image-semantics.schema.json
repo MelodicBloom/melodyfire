@@ -1,0 +1,935 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://melodyfire.studio/schemas/image_semantics.json",
+  "title": "Image Semantics IR",
+  "description": "Cross-system normalized IR. Canonical: Seed-Loom. Adapters: Melodyfire, Omni-Loom, Shader-Gallery.",
+  "version": "1.1.0",
+  "type": "object",
+  "required": [
+    "image_id",
+    "provenance",
+    "semantic_layers",
+    "semantic_roles",
+    "validation_receipts"
+  ],
+  "properties": {
+    "image_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_pipeline",
+        "generation_method",
+        "timestamp",
+        "author_signature"
+      ],
+      "properties": {
+        "source_pipeline": {
+          "type": "string",
+          "enum": [
+            "wan_artistic",
+            "comfyui",
+            "reverse_prompt_engineer",
+            "manual_capture",
+            "shader_render",
+            "svg_filter"
+          ]
+        },
+        "generation_method": {
+          "type": "string",
+          "enum": [
+            "txt2img",
+            "img2img",
+            "reverse_prompt",
+            "shader_capture",
+            "filter_stack",
+            "photograph"
+          ]
+        },
+        "parent_image_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "author_signature": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "checkpoint": {
+          "type": "string"
+        },
+        "loras": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "determinism_digest": {
+          "type": "string",
+          "description": "SHA-256 of source + catalog + rules + output schema versions"
+        }
+      }
+    },
+    "semantic_layers": {
+      "type": "object",
+      "required": [
+        "subject",
+        "environment",
+        "scene_lighting",
+        "material_grammar",
+        "style_aesthetic",
+        "mood_atmosphere",
+        "composition",
+        "capture",
+        "technical_intent"
+      ],
+      "properties": {
+        "subject": {
+          "type": "object",
+          "description": "Melodyfire RPE field #1",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "relationships": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dominant_noun_phrase": {
+              "type": "string"
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "description": "v1.1.0: spatial and contextual setting",
+          "properties": {
+            "setting": {
+              "type": "string",
+              "enum": [
+                "interior",
+                "exterior",
+                "studio",
+                "natural",
+                "urban",
+                "abstract_void",
+                "cyberspace"
+              ]
+            },
+            "time_of_day": {
+              "type": "string",
+              "enum": [
+                "dawn",
+                "day",
+                "golden_hour",
+                "dusk",
+                "night",
+                "unspecified"
+              ]
+            },
+            "weather": {
+              "type": "string"
+            },
+            "atmospheric_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "scene_lighting": {
+          "type": "object",
+          "description": "Melodyfire field #2 \u2014 scene lighting, NOT material response",
+          "properties": {
+            "quality": {
+              "type": "string",
+              "enum": [
+                "hard",
+                "soft",
+                "diffused",
+                "directional",
+                "ambient",
+                "studio",
+                "natural",
+                "dramatic",
+                "moody"
+              ]
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "front",
+                "back",
+                "side",
+                "top",
+                "under",
+                "rim",
+                "wrap"
+              ]
+            },
+            "color_temperature": {
+              "type": "string",
+              "enum": [
+                "warm",
+                "cool",
+                "neutral",
+                "mixed"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "modifiers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "material_grammar": {
+          "type": "object",
+          "description": "Omni-Loom material taxonomy \u2014 surface physics only",
+          "properties": {
+            "surface": {
+              "type": "string",
+              "enum": [
+                "matte",
+                "glazed",
+                "oxidized",
+                "embroidered",
+                "polished",
+                "etched",
+                "woven",
+                "patinated",
+                "hammered",
+                "carved",
+                "cast",
+                "forged"
+              ]
+            },
+            "depth": {
+              "type": "string",
+              "enum": [
+                "bas-relief",
+                "intaglio",
+                "through-cut",
+                "embossed",
+                "debossed",
+                "inlaid",
+                "veneer",
+                "laminate",
+                "solid"
+              ]
+            },
+            "light_response": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "subsurface-scatter",
+                  "iridescent",
+                  "chromatic-aberration",
+                  "specular",
+                  "diffuse",
+                  "translucent",
+                  "opaque",
+                  "metallic",
+                  "dielectric",
+                  "anisotropic",
+                  "isotropic"
+                ]
+              }
+            },
+            "tactile_quality": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "rough",
+                  "smooth",
+                  "grainy",
+                  "silky",
+                  "bumpy",
+                  "ridged",
+                  "porous",
+                  "dense",
+                  "fibrous",
+                  "crystalline"
+                ]
+              }
+            },
+            "fabrication_context": {
+              "type": "object",
+              "properties": {
+                "toolpath": {
+                  "type": "string",
+                  "enum": [
+                    "cnc",
+                    "embroidery",
+                    "laser",
+                    "print",
+                    "weave",
+                    "quilt",
+                    "cast",
+                    "forge"
+                  ]
+                },
+                "kerf": {
+                  "type": "number"
+                },
+                "stitch_density": {
+                  "type": "number"
+                },
+                "registration": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "style_aesthetic": {
+          "type": "object",
+          "description": "Melodyfire field #5",
+          "properties": {
+            "primary_style": {
+              "type": "string"
+            },
+            "artistic_movements": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "visual_references": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "era_period": {
+              "type": "string"
+            },
+            "geographic_origin": {
+              "type": "string"
+            }
+          }
+        },
+        "mood_atmosphere": {
+          "type": "object",
+          "description": "Melodyfire field #6 \u2014 emotional register. NOT auto-mapped to narrative state.",
+          "properties": {
+            "primary_mood": {
+              "type": "string"
+            },
+            "emotional_valence": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "emotional_arousal": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "atmospheric_descriptors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "composition": {
+          "type": "object",
+          "description": "Melodyfire field #3",
+          "properties": {
+            "framing": {
+              "type": "string",
+              "enum": [
+                "rule_of_thirds",
+                "centered",
+                "symmetric",
+                "asymmetric",
+                "diagonal",
+                "golden_ratio",
+                "dynamic"
+              ]
+            },
+            "perspective": {
+              "type": "string",
+              "enum": [
+                "eye_level",
+                "low_angle",
+                "high_angle",
+                "bird_eye",
+                "worm_eye",
+                "dutch"
+              ]
+            },
+            "depth_of_field": {
+              "type": "string",
+              "enum": [
+                "shallow",
+                "deep",
+                "selective",
+                "pan_focus"
+              ]
+            },
+            "negative_space_ratio": {
+              "type": "number"
+            },
+            "focal_points": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "capture": {
+          "type": "object",
+          "description": "Melodyfire field #4",
+          "properties": {
+            "camera_type": {
+              "type": "string"
+            },
+            "lens": {
+              "type": "string"
+            },
+            "focal_length": {
+              "type": "string"
+            },
+            "aperture": {
+              "type": "string"
+            },
+            "shutter_speed": {
+              "type": "string"
+            },
+            "iso": {
+              "type": "integer"
+            },
+            "film_stock": {
+              "type": "string"
+            },
+            "digital_sensor": {
+              "type": "string"
+            }
+          }
+        },
+        "technical_intent": {
+          "type": "object",
+          "description": "Melodyfire free-form technical details, structured",
+          "properties": {
+            "target_renderer": {
+              "type": "string",
+              "enum": [
+                "wan2.2",
+                "comfyui",
+                "glsl",
+                "css",
+                "svg",
+                "print",
+                "unspecified"
+              ]
+            },
+            "resolution_target": {
+              "type": "string"
+            },
+            "color_space": {
+              "type": "string",
+              "enum": [
+                "sRGB",
+                "P3",
+                "OKLCH",
+                "LAB",
+                "CMYK",
+                "unspecified"
+              ]
+            },
+            "output_format": {
+              "type": "string",
+              "enum": [
+                "png",
+                "jpg",
+                "webp",
+                "svg",
+                "glsl",
+                "json",
+                "unspecified"
+              ]
+            },
+            "customization_parameters": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "narrative_state": {
+          "type": "object",
+          "description": "ChromaFlora Prime \u2014 mood does NOT auto-map here",
+          "properties": {
+            "corruption_level": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "authentication_state": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "compromised",
+                "unknown",
+                "pending",
+                "revoked"
+              ]
+            },
+            "entropy_signature": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "bloom",
+                  "fracture",
+                  "drift",
+                  "oxidation",
+                  "decay",
+                  "growth",
+                  "silence",
+                  "noise",
+                  "compression",
+                  "expansion"
+                ]
+              }
+            },
+            "spectral_ink_proximity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "narrative_phase": {
+              "type": "string",
+              "enum": [
+                "germination",
+                "bloom",
+                "peak",
+                "senescence",
+                "corruption",
+                "regeneration"
+              ]
+            }
+          }
+        },
+        "shader_technique": {
+          "type": "object",
+          "properties": {
+            "primary_technique": {
+              "type": "string",
+              "enum": [
+                "domain_warping",
+                "fbm_noise",
+                "voronoi",
+                "sdf_blob",
+                "reaction_diffusion",
+                "polar_coordinates",
+                "periodic_functions",
+                "anisotropy",
+                "ray_marching",
+                "palette_cycling"
+              ]
+            },
+            "secondary_techniques": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "uniforms": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "fallback_strategy": {
+              "type": "string",
+              "enum": [
+                "css_gradient",
+                "css_filter",
+                "static_png",
+                "svg_filter",
+                "lottie"
+              ]
+            }
+          }
+        },
+        "visual_mode": {
+          "type": "string",
+          "enum": [
+            "aurora",
+            "solarpunk_grimoire",
+            "holographic",
+            "editorial",
+            "brutalist",
+            "wabi_sabi",
+            "neon",
+            "glitch",
+            "risograph"
+          ]
+        },
+        "morphism_class": {
+          "type": "string",
+          "enum": [
+            "glassmorphism",
+            "woodmorphism",
+            "papermorphism",
+            "siliconmorphism",
+            "claymorphism",
+            "jewelmorphism",
+            "neumorphism",
+            "aeroglass",
+            "fluid_glass"
+          ]
+        }
+      }
+    },
+    "semantic_roles": {
+      "type": "object",
+      "description": "System-agnostic semantic roles. Resolved to concrete tokens by adapters.",
+      "properties": {
+        "color_roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "secondary",
+                  "accent",
+                  "void",
+                  "surface",
+                  "text",
+                  "iridescent.primary",
+                  "iridescent.cool_edge",
+                  "iridescent.warm_edge",
+                  "patina.base",
+                  "patina.edge",
+                  "gold.highlight"
+                ]
+              },
+              "semantic_description": {
+                "type": "string"
+              },
+              "oklch_hint": {
+                "type": "object",
+                "properties": {
+                  "lightness": {
+                    "type": "number"
+                  },
+                  "chroma": {
+                    "type": "number"
+                  },
+                  "hue": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "motion_roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "entrance",
+                  "exit",
+                  "hover",
+                  "focus",
+                  "active",
+                  "scroll",
+                  "ambient",
+                  "atmospheric.drift",
+                  "tension.release",
+                  "fracture.snap",
+                  "loom.weave"
+                ]
+              },
+              "physics_hint": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "spring",
+                      "tween",
+                      "decay"
+                    ]
+                  },
+                  "stiffness": {
+                    "type": "number"
+                  },
+                  "damping": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "material_roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "patina",
+                  "leather_grain",
+                  "denim_weave",
+                  "glass_frost",
+                  "wood_oak",
+                  "embroidery_stitch",
+                  "risograph_grain",
+                  "halftone_dot"
+                ]
+              },
+              "surface_identity": {
+                "type": "string"
+              },
+              "filter_family": {
+                "type": "string",
+                "enum": [
+                  "feTurbulence",
+                  "feSpecularLighting",
+                  "feDisplacementMap",
+                  "feGaussianBlur",
+                  "feColorMatrix",
+                  "css_backdrop_filter",
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        "typographic_roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "display",
+                  "heading",
+                  "body",
+                  "caption",
+                  "mono",
+                  "ui"
+                ]
+              },
+              "semantic_weight": {
+                "type": "string",
+                "enum": [
+                  "light",
+                  "regular",
+                  "medium",
+                  "bold",
+                  "heavy"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "prompt_grammar": {
+      "type": "object",
+      "properties": {
+        "positive_prompt": {
+          "type": "string"
+        },
+        "negative_prompt": {
+          "type": "string"
+        },
+        "style_modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "composition_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lighting_modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "controlled_exclusions": {
+          "type": "array",
+          "description": "v1.1.0: structured exclusions replacing vague negative_prompt",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exclude": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validation_receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "socratic_layer",
+          "answer_digest",
+          "visual_proof",
+          "token_impact"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "socratic_layer": {
+            "type": "string",
+            "enum": [
+              "epistemic",
+              "ontological",
+              "axiological",
+              "phenomenological",
+              "praxeological",
+              "semiotic",
+              "compositional",
+              "narrative"
+            ]
+          },
+          "answer_digest": {
+            "type": "string",
+            "maxLength": 280
+          },
+          "visual_proof": {
+            "type": "string"
+          },
+          "token_impact": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "ranked_capabilities": {
+      "type": "array",
+      "description": "Parser returns ranked capabilities. Seed-Loom owns downstream routing.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capability": {
+            "type": "string",
+            "enum": [
+              "visual_grammar",
+              "mythic_essay",
+              "art_to_product",
+              "spec_to_build"
+            ]
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifact_manifest": {
+      "type": "object",
+      "properties": {
+        "collection_thesis": {
+          "type": "string"
+        },
+        "sku": {
+          "type": "string"
+        },
+        "license_tier": {
+          "type": "string",
+          "enum": [
+            "personal",
+            "commercial",
+            "extended",
+            "exclusive"
+          ]
+        },
+        "gumroad_copy": {
+          "type": "string"
+        },
+        "alt_text": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "social_excerpt": {
+          "type": "string",
+          "maxLength": 280
+        }
+      }
+    }
+  }
+}

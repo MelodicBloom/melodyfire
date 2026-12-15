@@ -1,0 +1,27 @@
+{
+  "input": {
+    "measurements": {
+      "width": 512,
+      "height": 512,
+      "palette": [
+        "#D45823",
+        "#1F233F"
+      ]
+    },
+    "observations": [
+      "A centered orange disc appears against a dark rectangular field."
+    ],
+    "tokens": [
+      "centered",
+      "warm accent",
+      "hard silhouette"
+    ]
+  },
+  "candidate": {
+    "prompt": "Square composition with a centered vivid orange disc, a dark indigo field, and a clean hard silhouette; preserve the strong warm-versus-cool contrast.",
+    "notes": [
+      "Source is square; 512 \u00d7 512 is a measured input size, not an output target.",
+      "Material and lighting provenance are unknown."
+    ]
+  }
+}
