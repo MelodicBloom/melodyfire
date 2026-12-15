@@ -3,8 +3,8 @@
   "title": "Melodyfire RPE completion candidate",
   "type": "object",
   "properties": {
-    "prompt": {"type": "string", "minLength": 1, "maxLength": 3200},
-    "notes": {"type": "array", "maxItems": 12, "items": {"type": "string", "maxLength": 320}}
+    "prompt": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 3200},
+    "notes": {"type": "array", "maxItems": 12, "items": {"type": "string", "pattern": "\\S", "maxLength": 320}}
   },
   "required": ["prompt", "notes"],
   "additionalProperties": false

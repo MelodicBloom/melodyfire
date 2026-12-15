@@ -1,9 +1,12 @@
 """Opt-in OpenAI Responses + Image Edits; no provider call is enabled by default."""
 import base64,json,os,re,urllib.request,urllib.error,uuid,io
+from threading import Lock
 from PIL import Image
 
 API="https://api.openai.com/v1"
 LIMIT=30_000_000
+_ld_lock = Lock()
+_ld_client = None
 class Disabled(ValueError): pass
 class Upstream(ValueError): pass
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -17,19 +20,26 @@ def capability(k):
     return setting('MELODYFIRE_ALLOW_REMOTE')=='1' and bool(setting('OPENAI_API_KEY')) and bool(setting(k))
 def status():
     return {"vision":capability('RPE_VISION_MODEL'),"generation":capability('RPE_IMAGE_MODEL'),"launchdarkly":"configured" if setting('RPE_LD_GATE_FLAG') and setting('LD_SDK_KEY') else "not configured"}
+def launchdarkly_client(key):
+    global _ld_client
+    with _ld_lock:
+        if _ld_client is None:
+            import ldclient
+            from ldclient.config import Config
+            ldclient.set_config(Config(key))
+            _ld_client = ldclient.get()
+        return _ld_client
+
 def permission(k):
     if not capability(k):raise Disabled('Remote provider is disabled or missing model/key.')
     # Optional LaunchDarkly kill switches. SDK failures never bypass the gate.
     flag=setting('RPE_LD_GATE_FLAG')
     if flag:
-        if not setting('LD_SDK_KEY'):raise Disabled('LaunchDarkly server key is not configured.')
+        key = setting('LD_SDK_KEY')
+        if not key:raise Disabled('LaunchDarkly server key is not configured.')
         try:
-            import ldclient
-            from ldclient.config import Config
             from ldclient import Context
-            if not ldclient.get().is_initialized():
-                ldclient.set_config(Config(setting('LD_SDK_KEY')))
-            if not ldclient.get().variation(flag,Context.builder("melodyfire-rpe-local").set("task",k).build(),False):
+            if not launchdarkly_client(key).variation(flag,Context.builder("melodyfire-rpe-local").set("task",k).build(),False):
                 raise Disabled('LaunchDarkly gate is off or unreachable.')
         except Disabled:raise
         except Exception as ex:raise Disabled('LaunchDarkly gate could not be evaluated.') from ex

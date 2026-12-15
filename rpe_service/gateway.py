@@ -108,7 +108,10 @@ def dispatch(action, authorization, payload):
         if type(prompt) is not str or not 1 <= len(prompt.strip()) <= 3200:
             raise RouteError(400, "Use a prompt between 1 and 3200 characters.")
         image, meta = upstream.edits(png, prompt)
-        report, normalized = analyze(image)
+        try:
+            report, normalized = analyze(image)
+        except ValueError:
+            raise upstream.Upstream("Provider returned an invalid image.") from None
         if len(normalized) > 2_900_000:
             raise RouteError(502, "Provider returned an image too large for this preview gateway.")
         return {"candidate_base64":base64.b64encode(normalized).decode("ascii"),
