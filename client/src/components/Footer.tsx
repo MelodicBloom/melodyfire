@@ -28,7 +28,8 @@ const SERVICES = [
 ];
 
 const CONNECT_LINKS = [
-  { label: 'jennipher@melodicbloom.com', href: 'mailto:jennipher@melodicbloom.com', external: false },
+  { label: 'qt.314wink@gmail.com', href: 'mailto:qt.314wink@gmail.com', external: false },
+  { label: 'coexistcocreate@gmail.com', href: 'mailto:coexistcocreate@gmail.com', external: false },
   { label: 'GitHub — qt314wink', href: 'https://github.com/qt314wink', external: true },
   { label: 'Replit — qt314wink', href: 'https://replit.com/@qt314wink', external: true },
   { label: 'Figma', href: 'https://figma.com/@jennipher', external: true },
@@ -95,11 +96,11 @@ export function Footer() {
             </div>
 
             <a
-              href="mailto:jennipher@melodicbloom.com"
+              href="mailto:qt.314wink@gmail.com"
               className="inline-flex items-center gap-2 text-sm text-[hsl(var(--accent))] hover:text-[hsl(var(--accent))] transition-colors"
             >
               <Mail size={14} />
-              jennipher@melodicbloom.com
+              qt.314wink@gmail.com
             </a>
 
             {/* Doctrine mark */}

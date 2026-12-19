@@ -468,7 +468,7 @@ function ProductDetailModal({ product, onClose }: { product: Product; onClose: (
           <div className="flex flex-col gap-2 mt-auto pt-2">
             {isService ? (
               <a
-                href="mailto:jennipher@melodicbloom.com"
+                href="mailto:qt.314wink@gmail.com"
                 className="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-[#7c3aed] to-[#f43f5e] text-white hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />

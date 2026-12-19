@@ -305,7 +305,7 @@ export function MotionOraclePage() {
               Explore the System
             </button>
             <a
-              href="mailto:jennipher@melodicbloom.com?subject=Motion%20Oracle%20Framework%20Request"
+              href="mailto:qt.314wink@gmail.com?subject=Motion%20Oracle%20Framework%20Request"
               className="px-8 py-4 rounded-xl font-bold text-sm border border-white/20 text-white hover:bg-white/10 transition-all"
             >
               Request the Framework
@@ -475,17 +475,17 @@ export function MotionOraclePage() {
         </p>
         <div className="reveal delay-200 flex flex-wrap gap-4 justify-center">
           <a
-            href="mailto:jennipher@melodicbloom.com?subject=Motion%20Audit%20Inquiry"
+            href="mailto:qt.314wink@gmail.com?subject=Motion%20Audit%20Inquiry"
             className="px-8 py-4 rounded-xl font-bold text-white text-sm transition-transform hover:-translate-y-0.5"
             style={{ background: 'linear-gradient(135deg, #7c3aed, #f43f5e, #f59e0b)', boxShadow: '0 0 40px rgba(124,58,237,0.4)' }}
           >
             Commission a Motion Audit
           </a>
           <a
-            href="mailto:jennipher@melodicbloom.com"
+            href="mailto:qt.314wink@gmail.com"
             className="px-8 py-4 rounded-xl font-bold text-sm border border-white/20 text-white hover:bg-white/10 transition-all"
           >
-            jennipher@melodicbloom.com
+            qt.314wink@gmail.com
           </a>
         </div>
       </section>

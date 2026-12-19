@@ -122,7 +122,7 @@ export default function HovercraftEvidencePage() {
           <h2 id="contact-title">Useful where design, code, and production constraints meet.</h2>
         </div>
         <div className="hovercraft-contact-links">
-          <a href="mailto:jennipher@melodicbloom.com"><Mail size={17} aria-hidden="true" /> Email Jennipher</a>
+          <a href="mailto:qt.314wink@gmail.com"><Mail size={17} aria-hidden="true" /> Email Jennipher</a>
           <a href="https://github.com/qt314wink" target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a>
           <a href={HOVERCRAFT_ROLE_URL} target="_blank" rel="noopener noreferrer"><ExternalLink size={17} aria-hidden="true" /> Official role</a>
         </div>

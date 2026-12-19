@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const footer = readFileSync(new URL('../client/src/components/Footer.tsx', import.meta.url), 'utf8');
 const motion = readFileSync(new URL('../client/src/pages/MotionOraclePage.tsx', import.meta.url), 'utf8');
 
-const request = 'mailto:jennipher@melodicbloom.com?subject=Motion%20Oracle%20Framework%20Request';
+const request = 'mailto:qt.314wink@gmail.com?subject=Motion%20Oracle%20Framework%20Request';
 const requestLink = [...motion.matchAll(/<a\b([^>]*)>\s*([^<]+?)\s*<\/a>/g)]
   .find(([, attributes]) => attributes.includes(`href="${request}"`));
 if (requestLink?.[2] !== 'Request the Framework') {

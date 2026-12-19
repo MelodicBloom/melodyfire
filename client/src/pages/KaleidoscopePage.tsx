@@ -87,7 +87,7 @@ export function KaleidoscopePage() {
               Play the live VJ instrument ↗
             </a>
             <a
-              href="mailto:jennipher@melodicbloom.com"
+              href="mailto:qt.314wink@gmail.com"
               className="px-6 py-3 rounded-xl font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.02]"
               style={{ background: 'var(--gradient-fire)' }}
             >
@@ -176,7 +176,7 @@ export function KaleidoscopePage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center reveal delay-300">
             <a
-              href="mailto:jennipher@melodicbloom.com?subject=Kaleidoscope Commission Inquiry"
+              href="mailto:qt.314wink@gmail.com?subject=Kaleidoscope Commission Inquiry"
               className="px-6 py-3 rounded-xl font-semibold text-white transition-all hover:opacity-90 hover:scale-[1.02]"
               style={{ background: 'var(--gradient-fire)' }}
             >

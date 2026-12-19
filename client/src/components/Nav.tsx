@@ -127,7 +127,7 @@ export function Nav() {
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a
-            href="mailto:jennipher@melodicbloom.com"
+            href="mailto:qt.314wink@gmail.com"
             className="px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 relative overflow-hidden group"
             style={{ background: 'var(--gradient-fire)' }}
           >
@@ -194,14 +194,14 @@ export function Nav() {
                 {/* CTA */}
                 <div className="px-6 py-5 border-t border-[hsl(var(--border))]">
                   <a
-                    href="mailto:jennipher@melodicbloom.com"
+                    href="mailto:qt.314wink@gmail.com"
                     className="block w-full px-4 py-3 rounded-xl text-center text-sm font-semibold text-white"
                     style={{ background: 'var(--gradient-fire)' }}
                   >
                     Get in Touch
                   </a>
                   <p className="text-center text-xs text-[hsl(var(--muted-foreground))] mt-3">
-                    jennipher@melodicbloom.com
+                    qt.314wink@gmail.com
                   </p>
                 </div>
               </div>
